@@ -1,0 +1,10 @@
+services:
+  frontend:
+    build: .
+    container_name: rutamaya_frontend
+    restart: unless-stopped
+    ports:
+      - "8090:80"            # abre http://localhost:8090
+    extra_hosts:
+      # permite que nginx llegue a la API del repo rutamaya-api, publicada en el puerto 3000 de tu PC
+      - "host.docker.internal:host-gateway"
